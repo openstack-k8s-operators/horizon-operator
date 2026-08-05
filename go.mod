@@ -1,6 +1,6 @@
 module github.com/openstack-k8s-operators/horizon-operator
 
-go 1.26.3
+go 1.26.10
 
 replace github.com/openstack-k8s-operators/horizon-operator/api => ./api
 
@@ -8,14 +8,15 @@ require (
 	github.com/go-logr/logr v1.4.4
 	github.com/google/uuid v1.6.0
 	github.com/k8snetworkplumbingwg/network-attachment-definition-client v1.7.7
-	github.com/onsi/ginkgo/v2 v2.34.0
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.45.0
 	github.com/openstack-k8s-operators/horizon-operator/api v0.3.1-0.20240214134444-c675e5f69043
 	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261207161106-623ce316a434
 	github.com/openstack-k8s-operators/keystone-operator/api v0.6.1-0.20261205190505-0cccd17c47cd
-	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261207152910-009c9c508f8b
-	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261207152910-009c9c508f8b
-	github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261207152910-009c9c508f8b
+	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261210075741-fca0758a014d
+	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261210075741-fca0758a014d
+	github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261210075741-fca0758a014d
+	github.com/openstack-k8s-operators/lib-common/modules/users v0.0.0-20261210075741-fca0758a014d
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.33.13
 	k8s.io/apimachinery v0.33.13
