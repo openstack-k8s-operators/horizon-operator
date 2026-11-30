@@ -1121,6 +1121,77 @@ var _ = Describe("Horizon controller", func() {
 			}, timeout, interval).Should(Succeed())
 		})
 	})
+	When("only the CA bundle is provided and pod-level TLS is disabled", func() {
+		BeforeEach(func() {
+			DeferCleanup(th.DeleteInstance, CreateHorizon(horizonName, GetCABundleOnlyHorizonSpec()))
+			DeferCleanup(
+				k8sClient.Delete, ctx, CreateHorizonSecret(namespace, SecretName))
+			DeferCleanup(infra.DeleteMemcached, infra.CreateMemcached(namespace, "memcached", memcachedSpec))
+			infra.SimulateMemcachedReady(types.NamespacedName{
+				Name:      "memcached",
+				Namespace: namespace,
+			})
+			keystoneAPI := keystone.CreateKeystoneAPI(namespace)
+			DeferCleanup(keystone.DeleteKeystoneAPI, keystoneAPI)
+		})
+
+		It("reports that the CA secret is missing", func() {
+			th.ExpectConditionWithDetails(
+				horizonName,
+				ConditionGetterFunc(HorizonConditionGetter),
+				condition.TLSInputReadyCondition,
+				corev1.ConditionFalse,
+				condition.ErrorReason,
+				fmt.Sprintf("TLSInput is missing: %s", CABundleSecretName),
+			)
+		})
+
+		It("creates a Deployment for horizon with the CA bundle mounted but without TLS certs", func() {
+			DeferCleanup(k8sClient.Delete, ctx, th.CreateCABundleSecret(types.NamespacedName{
+				Name:      CABundleSecretName,
+				Namespace: namespace,
+			}))
+
+			th.ExpectCondition(
+				horizonName,
+				ConditionGetterFunc(HorizonConditionGetter),
+				condition.TLSInputReadyCondition,
+				corev1.ConditionTrue,
+			)
+
+			th.SimulateDeploymentReplicaReady(deploymentName)
+
+			d := th.GetDeployment(deploymentName)
+
+			// the CA bundle volume is attached
+			th.AssertVolumeExists(CABundleSecretName, d.Spec.Template.Spec.Volumes)
+			// no service cert volume is attached
+			for _, v := range d.Spec.Template.Spec.Volumes {
+				Expect(v.Name).NotTo(Equal(InternalCertSecretName))
+			}
+
+			svcC := d.Spec.Template.Spec.Containers[1]
+
+			// the CA bundle is mounted into the horizon container
+			th.AssertVolumeMountPathExists(CABundleSecretName, "", "tls-ca-bundle.pem", svcC.VolumeMounts)
+
+			// the CA bundle is also available to the dashboard-setup init container
+			var dashboardSetup *corev1.Container
+			for i := range d.Spec.Template.Spec.InitContainers {
+				if d.Spec.Template.Spec.InitContainers[i].Name == "dashboard-setup" {
+					dashboardSetup = &d.Spec.Template.Spec.InitContainers[i]
+				}
+			}
+			Expect(dashboardSetup).NotTo(BeNil())
+			th.AssertVolumeMountPathExists(CABundleSecretName, "", "tls-ca-bundle.pem", dashboardSetup.VolumeMounts)
+
+			// horizon itself still serves plain HTTP
+			Expect(svcC.Ports[0].ContainerPort).To(Equal(horizon.HorizonPort))
+			Expect(svcC.StartupProbe.HTTPGet.Scheme).NotTo(Equal(corev1.URISchemeHTTPS))
+			Expect(svcC.ReadinessProbe.HTTPGet.Scheme).NotTo(Equal(corev1.URISchemeHTTPS))
+			Expect(svcC.LivenessProbe.HTTPGet.Scheme).NotTo(Equal(corev1.URISchemeHTTPS))
+		})
+	})
 	When("Horizon CR instance is built with NAD", func() {
 		var nad map[string][]string
 		BeforeEach(func() {
