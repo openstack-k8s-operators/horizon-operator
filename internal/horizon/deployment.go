@@ -76,6 +76,18 @@ func Deployment(
 	volumes := append(getVolumes(instance.Name, instance.Spec.ExtraMounts, HorizonPropagation), GetLogVolume())
 	volumeMounts := append(getVolumeMounts(instance.Spec.ExtraMounts, HorizonPropagation), GetLogVolumeMount())
 
+	// add CA cert if defined. The CA bundle is mounted independently of
+	// whether pod-level TLS is enabled: Horizon acts as a client of the
+	// other OpenStack APIs (e.g. keystone) and needs the CA bundle to
+	// verify their certificates, for example when the public endpoints
+	// are TLS-terminated at the route and OPENSTACK_ENDPOINT_TYPE is set
+	// to publicURL (the default), even if Horizon itself does not serve
+	// TLS.
+	if instance.Spec.TLS.CaBundleSecretName != "" {
+		volumes = append(volumes, instance.Spec.TLS.CreateVolume())
+		volumeMounts = append(volumeMounts, instance.Spec.TLS.CreateVolumeMounts(nil)...)
+	}
+
 	if instance.Spec.TLS.Enabled() {
 		tlsRequiredOptions := TLSRequiredOptions{
 			&containerPort,
@@ -234,12 +246,6 @@ func (t *TLSRequiredOptions) formatTLSOptions(instance *horizonv1.Horizon) error
 	svc, err = instance.Spec.TLS.ToService()
 	if err != nil {
 		return err
-	}
-
-	// add CA cert if defined
-	if instance.Spec.TLS.CaBundleSecretName != "" {
-		t.volumes = append(t.volumes, instance.Spec.TLS.CreateVolume())
-		t.volumeMounts = append(t.volumeMounts, instance.Spec.TLS.CreateVolumeMounts(nil)...)
 	}
 
 	t.containerPort.ContainerPort = HorizonPortTLS
