@@ -59,6 +59,17 @@ func GetTLSHorizonSpec() map[string]any {
 	return spec
 }
 
+// GetCABundleOnlyHorizonSpec returns a Horizon spec where only the CA bundle
+// is provided and pod-level TLS is disabled (no secretName), as set by the
+// openstack-operator when podLevel TLS is disabled.
+func GetCABundleOnlyHorizonSpec() map[string]any {
+	spec := GetDefaultHorizonSpec()
+	spec["tls"] = map[string]any{
+		"caBundleSecretName": CABundleSecretName,
+	}
+	return spec
+}
+
 func GetHorizon(name types.NamespacedName) *horizonv1.Horizon {
 	instance := &horizonv1.Horizon{}
 	Eventually(func(g Gomega) error {
