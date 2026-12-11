@@ -795,6 +795,19 @@ spec:
                   - extraVol
                   type: object
                 type: array
+              httpdCustomization:
+                default:
+                  processNumber: 4
+                description: HttpdCustomization - customize the httpd service
+                properties:
+                  processNumber:
+                    default: 4
+                    description: ProcessNumber - Number of WSGI daemon processes running
+                      in horizon
+                    format: int32
+                    minimum: 1
+                    type: integer
+                type: object
               memcachedInstance:
                 default: memcached
                 description: Memcached instance name.
