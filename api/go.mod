@@ -1,6 +1,6 @@
 module github.com/openstack-k8s-operators/horizon-operator/api
 
-go 1.26.3
+go 1.26.7
 
 require (
 	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261207161106-623ce316a434
@@ -34,6 +34,7 @@ require (
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+	github.com/onsi/ginkgo/v2 v2.36.0 // indirect
 	github.com/onsi/gomega v1.45.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/prometheus/client_golang v1.22.0 // indirect
