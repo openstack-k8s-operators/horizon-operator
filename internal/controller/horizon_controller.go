@@ -1121,6 +1121,7 @@ func (r *HorizonReconciler) generateServiceConfigMaps(
 		"TLS":                 false,
 		"isPublicHTTPS":       url.Scheme == "https",
 		"LogFile":             horizon.LogFile,
+		"ProcessNumber":       instance.Spec.HttpdCustomization.ProcessNumber,
 	}
 
 	// create httpd tls template parameters

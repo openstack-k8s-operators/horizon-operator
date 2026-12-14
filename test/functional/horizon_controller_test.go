@@ -285,6 +285,55 @@ var _ = Describe("Horizon controller", func() {
 		})
 	})
 
+	When("httpdCustomization is configured", func() {
+		BeforeEach(func() {
+			DeferCleanup(
+				k8sClient.Delete, ctx, CreateHorizonSecret(namespace, SecretName))
+			DeferCleanup(infra.DeleteMemcached, infra.CreateMemcached(namespace, "memcached", memcachedSpec))
+			infra.SimulateMemcachedReady(types.NamespacedName{
+				Name:      "memcached",
+				Namespace: namespace,
+			})
+			keystoneAPI := keystone.CreateKeystoneAPI(namespace)
+			DeferCleanup(keystone.DeleteKeystoneAPI, keystoneAPI)
+		})
+
+		vhostConf := func(g Gomega) string {
+			cm := &corev1.ConfigMap{}
+			g.Expect(k8sClient.Get(ctx, types.NamespacedName{
+				Namespace: horizonName.Namespace,
+				Name:      horizonName.Name + "-config-data",
+			}, cm)).To(Succeed())
+			return cm.Data["httpd.conf"]
+		}
+
+		It("defaults processNumber to 4", func() {
+			DeferCleanup(th.DeleteInstance, CreateHorizon(horizonName, GetDefaultHorizonSpec()))
+
+			Eventually(func(g Gomega) {
+				instance := GetHorizon(horizonName)
+				g.Expect(instance.Spec.HttpdCustomization.ProcessNumber).NotTo(BeNil())
+				g.Expect(*instance.Spec.HttpdCustomization.ProcessNumber).To(Equal(int32(4)))
+
+				g.Expect(vhostConf(g)).To(ContainSubstring(
+					"WSGIDaemonProcess apache display-name=horizon group=apache processes=4 threads=1 user=apache"))
+			}, timeout, interval).Should(Succeed())
+		})
+
+		It("renders the configured processNumber into httpd.conf", func() {
+			horizonSpec := GetDefaultHorizonSpec()
+			horizonSpec["httpdCustomization"] = map[string]any{
+				"processNumber": 2,
+			}
+			DeferCleanup(th.DeleteInstance, CreateHorizon(horizonName, horizonSpec))
+
+			Eventually(func(g Gomega) {
+				g.Expect(vhostConf(g)).To(ContainSubstring(
+					"WSGIDaemonProcess apache display-name=horizon group=apache processes=2 threads=1 user=apache"))
+			}, timeout, interval).Should(Succeed())
+		})
+	})
+
 	When("a LoadBalancer Service is exposed", func() {
 		BeforeEach(func() {
 			DeferCleanup(

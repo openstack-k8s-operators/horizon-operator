@@ -65,6 +65,11 @@ type HorizonSpecCore struct {
 	DefaultConfigOverwrite map[string]string `json:"defaultConfigOverwrite,omitempty"`
 
 	// +kubebuilder:validation:Optional
+	// +kubebuilder:default={processNumber: 4}
+	// HttpdCustomization - customize the httpd service
+	HttpdCustomization HorizonHttpdCustomization `json:"httpdCustomization"`
+
+	// +kubebuilder:validation:Optional
 	// Resources - Compute Resources required by this service (Limits/Requests).
 	// https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	Resources corev1.ResourceRequirements `json:"resources,omitempty"`
@@ -118,6 +123,15 @@ type HorizonSpecCore struct {
 	// TopologyRef to apply the Topology defined by the associated CR referenced
 	// by name
 	TopologyRef *topologyv1.TopoRef `json:"topologyRef,omitempty"`
+}
+
+// HorizonHttpdCustomization - customize the httpd service
+type HorizonHttpdCustomization struct {
+	// +kubebuilder:validation:Optional
+	// +kubebuilder:default=4
+	// +kubebuilder:validation:Minimum=1
+	// ProcessNumber - Number of WSGI daemon processes running in horizon
+	ProcessNumber *int32 `json:"processNumber"`
 }
 
 // HorizionOverrideSpec to override the generated manifest of several child resources.
