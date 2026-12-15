@@ -14,7 +14,7 @@ require (
 	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261207161106-623ce316a434
 	github.com/openstack-k8s-operators/keystone-operator/api v0.6.1-0.20261205190505-0cccd17c47cd
 	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261210075741-fca0758a014d
-	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261210075741-fca0758a014d
+	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261207152910-009c9c508f8b
 	github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261210075741-fca0758a014d
 	github.com/openstack-k8s-operators/lib-common/modules/users v0.0.0-20261210075741-fca0758a014d
 	github.com/stretchr/testify v1.12.1

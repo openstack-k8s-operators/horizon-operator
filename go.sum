@@ -124,8 +124,8 @@ github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.2026121007
 github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261210075741-fca0758a014d/go.mod h1:FxncteKjmuxx1hmoX2RLUmeykKBuK1J0l+PpEOQI9n8=
 github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.20261128200918-753b8d1c1526 h1:egfsoHvcV1vLQFzN7w2moud6GotCaESjSI4yMOcDQEw=
 github.com/openstack-k8s-operators/lib-common/modules/openstack v0.6.1-0.20261128200918-753b8d1c1526/go.mod h1:rWA4inl+nKEfKQwunMuWT7g9nT/iE5J2rPQhlfsOvfI=
-github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261210075741-fca0758a014d h1:FJIhWCT8iqdfirlvGnV0zdcdseMUKKanJbOGJXxVZio=
-github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261210075741-fca0758a014d/go.mod h1:qezuhL3XIk82BCx4pU6lxqwhREYmQ0Ry6FLsE16CAfc=
+github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261207152910-009c9c508f8b h1:JCgXRQSmUkRt7H79C7X5enLnqKMJkf9JbazhlQOtxUQ=
+github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261207152910-009c9c508f8b/go.mod h1:a7cwXeo63Ce+d/BoQnfK5Qnwxi6B18F7zZlRvSd4XXA=
 github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261210075741-fca0758a014d h1:R4+cq/31/KE5Ju30N1TJ+gUyz4/xm7tZNytDrOy4xR8=
 github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261210075741-fca0758a014d/go.mod h1:gOpBsEaiD6l4rI1XoWSYRlbTSGoLueuAWn+P6nNHQyM=
 github.com/openstack-k8s-operators/lib-common/modules/users v0.0.0-20261210075741-fca0758a014d h1:duM8R9XKBirl+X7H6qdCjOeod7jSWkQSr2uoxsz1IGc=
