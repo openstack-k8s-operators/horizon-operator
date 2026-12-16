@@ -20,12 +20,9 @@ package v1beta1
 import (
 	"context"
 	"errors"
-	"fmt"
 
-	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
 	horizonv1beta1 "github.com/openstack-k8s-operators/horizon-operator/api/v1beta1"
@@ -42,7 +39,7 @@ var horizonlog = logf.Log.WithName("horizon-resource")
 
 // SetupHorizonWebhookWithManager registers the webhook for Horizon in the manager.
 func SetupHorizonWebhookWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewWebhookManagedBy(mgr).For(&horizonv1beta1.Horizon{}).
+	return ctrl.NewWebhookManagedBy(mgr, &horizonv1beta1.Horizon{}).
 		WithValidator(&HorizonCustomValidator{}).
 		WithDefaulter(&HorizonCustomDefaulter{}).
 		Complete()
@@ -59,15 +56,10 @@ type HorizonCustomDefaulter struct {
 	// TODO(user): Add more fields as needed for defaulting
 }
 
-var _ webhook.CustomDefaulter = &HorizonCustomDefaulter{}
+var _ admission.Defaulter[*horizonv1beta1.Horizon] = &HorizonCustomDefaulter{}
 
 // Default implements webhook.CustomDefaulter so a webhook will be registered for the Kind Horizon.
-func (d *HorizonCustomDefaulter) Default(_ context.Context, obj runtime.Object) error {
-	horizon, ok := obj.(*horizonv1beta1.Horizon)
-
-	if !ok {
-		return fmt.Errorf("expected an Horizon object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (d *HorizonCustomDefaulter) Default(_ context.Context, horizon *horizonv1beta1.Horizon) error {
 	horizonlog.Info("Defaulting for Horizon", "name", horizon.GetName())
 
 	// Call the Default method on the Horizon type
@@ -90,14 +82,10 @@ type HorizonCustomValidator struct {
 	// TODO(user): Add more fields as needed for validation
 }
 
-var _ webhook.CustomValidator = &HorizonCustomValidator{}
+var _ admission.Validator[*horizonv1beta1.Horizon] = &HorizonCustomValidator{}
 
 // ValidateCreate implements webhook.CustomValidator so a webhook will be registered for the type Horizon.
-func (v *HorizonCustomValidator) ValidateCreate(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	horizon, ok := obj.(*horizonv1beta1.Horizon)
-	if !ok {
-		return nil, fmt.Errorf("expected a Horizon object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *HorizonCustomValidator) ValidateCreate(_ context.Context, horizon *horizonv1beta1.Horizon) (admission.Warnings, error) {
 	horizonlog.Info("Validation for Horizon upon creation", "name", horizon.GetName())
 
 	// Call the ValidateCreate method on the Horizon type
@@ -105,11 +93,7 @@ func (v *HorizonCustomValidator) ValidateCreate(_ context.Context, obj runtime.O
 }
 
 // ValidateUpdate implements webhook.CustomValidator so a webhook will be registered for the type Horizon.
-func (v *HorizonCustomValidator) ValidateUpdate(_ context.Context, oldObj, newObj runtime.Object) (admission.Warnings, error) {
-	horizon, ok := newObj.(*horizonv1beta1.Horizon)
-	if !ok {
-		return nil, fmt.Errorf("expected a Horizon object for the newObj but got %T: %w", newObj, ErrInvalidObjectType)
-	}
+func (v *HorizonCustomValidator) ValidateUpdate(_ context.Context, oldObj, horizon *horizonv1beta1.Horizon) (admission.Warnings, error) {
 	horizonlog.Info("Validation for Horizon upon update", "name", horizon.GetName())
 
 	// Call the ValidateUpdate method on the Horizon type
@@ -117,11 +101,7 @@ func (v *HorizonCustomValidator) ValidateUpdate(_ context.Context, oldObj, newOb
 }
 
 // ValidateDelete implements webhook.CustomValidator so a webhook will be registered for the type Horizon.
-func (v *HorizonCustomValidator) ValidateDelete(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	horizon, ok := obj.(*horizonv1beta1.Horizon)
-	if !ok {
-		return nil, fmt.Errorf("expected a Horizon object but got %T: %w", obj, ErrInvalidObjectType)
-	}
+func (v *HorizonCustomValidator) ValidateDelete(_ context.Context, horizon *horizonv1beta1.Horizon) (admission.Warnings, error) {
 	horizonlog.Info("Validation for Horizon upon deletion", "name", horizon.GetName())
 
 	// Call the ValidateDelete method on the Horizon type
