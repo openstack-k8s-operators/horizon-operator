@@ -1,11 +1,11 @@
 module github.com/openstack-k8s-operators/horizon-operator/api
 
-go 1.26.3
+go 1.26.7
 
 require (
-	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261207161106-623ce316a434
-	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261207152910-009c9c508f8b
-	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261207152910-009c9c508f8b
+	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261214164612-350b9d73dab1
+	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261218142211-5578b846c5aa
+	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261218142211-5578b846c5aa
 	k8s.io/api v0.33.13
 	k8s.io/apimachinery v0.33.13
 	sigs.k8s.io/controller-runtime v0.21.0
@@ -34,7 +34,6 @@ require (
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/onsi/gomega v1.45.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/prometheus/client_golang v1.22.0 // indirect
 	github.com/prometheus/client_model v0.6.2 // indirect
