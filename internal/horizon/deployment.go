@@ -347,6 +347,7 @@ func getEnvVars(configHash string, enabledServices map[string]string) map[string
 	envVars["ENABLE_CLOUDKITTY"] = env.SetValue(enabledServices["cloudkitty"])
 	envVars["ENABLE_WATCHER"] = env.SetValue(enabledServices["watcher"])
 	envVars["CONFIG_HASH"] = env.SetValue(configHash)
+	envVars["POD_IP"] = env.DownwardAPI("status.podIP")
 
 	return envVars
 }
